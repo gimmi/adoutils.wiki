@@ -9,6 +9,21 @@ using ADOUtils;
 
 namespace MyApp
 {
+    public interface IPagedResult<T>
+    {
+        ResultPage<T> FetchPage(int skip, int take);
+        ICollection<T> Fetch();
+    }
+
+    public class ResultPage<T>
+    {
+        public bool HasNextPage { get; set; }
+        public int NextSkip { get; set; }
+        public bool HasPrevPage { get; set; }
+        public int PrevSkip { get; set; }
+        public ICollection<T> Results { get; set; }
+    }
+
     public class SqlServerPagedResult<T> : IPagedResult<T>
     {
         private readonly Func<IDataRecord, T> _converter;
